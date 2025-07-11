@@ -1,5 +1,4 @@
-import { cleanInput } from "./repl";
-
+import { cleanInput } from "./repl.js";
 import { describe, expect, test } from "vitest";
 
 describe.each([
@@ -22,9 +21,6 @@ describe.each([
 ])("cleanInput($input)", ({ input, expected }) => {
   test(`Expected: ${expected}`, () => {
     const actual = cleanInput(input);
-
-    // The `expect` and `toHaveLength` functions are from vitest
-    // they will fail the test if the condition is not met
     expect(actual).toHaveLength(expected.length);
     for (const i in expected) {
       expect(actual[i]).toBe(expected[i]);
