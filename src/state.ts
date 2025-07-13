@@ -2,6 +2,7 @@ import { createInterface, type Interface } from "readline";
 import { getCommands } from "./commands.js";
 import { PokeAPI } from "./pokeapi.js";
 import type { Pokemon } from "./pokeapi.js";
+import { PersistenceManager } from "./persistence.js";
 
 export type CLICommand = {
   name: string;
@@ -16,9 +17,13 @@ export type State = {
   nextLocationsURL: string;
   prevLocationsURL: string;
   caughtPokemon: Record<string, Pokemon>;
+  persistence: PersistenceManager;
 };
 
-export function initState(cacheInterval: number): State {
+export async function initState(cacheInterval: number): Promise<State> {
+  const persistence = new PersistenceManager();
+  const caughtPokemon = await persistence.loadCaughtPokemon();
+
   const rl = createInterface({
     input: process.stdin,
     output: process.stdout,
@@ -31,6 +36,7 @@ export function initState(cacheInterval: number): State {
     pokeAPI: new PokeAPI(cacheInterval),
     nextLocationsURL: "",
     prevLocationsURL: "",
-    caughtPokemon: {},
+    caughtPokemon,
+    persistence,
   };
 }

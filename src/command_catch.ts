@@ -19,4 +19,7 @@ export async function commandCatch(state: State, ...args: string[]) {
   console.log(`You caught ${pokemon.name}!`);
   console.log("You may now inspect it with the inspect command.");
   state.caughtPokemon[pokemon.name] = pokemon;
+
+  // Save to disk after catching
+  await state.persistence.saveCaughtPokemon(state.caughtPokemon);
 }
